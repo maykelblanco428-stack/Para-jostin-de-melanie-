@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Jostin de Melanie</title>
+    <style>
+        body {
+            background-color: #fdf0f3;
+            font-family: 'Georgia', serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #ff85a1;
+            transition: all 0.8s ease;
+        }
+
+        /* Página 2 oculta al inicio */
+        #pagina2 { display: none; }
+
+        h1 { color: #ff4d6d; }
+        p { color: #444; line-height: 1.8; font-size: 1.2em; }
+        
+        .pregunta {
+            font-weight: bold;
+            font-size: 1.4em;
+            color: #c9184a;
+            margin: 25px 0;
+            text-transform: uppercase;
+        }
+
+        .botones { display: flex; justify-content: center; gap: 20px; }
+        
+        button {
+            padding: 15px 35px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #btnSi { background-color: #ff4d6d; color: white; }
+        #btnSi:hover { background-color: #ff758f; transform: scale(1.1); }
+
+        #btnNo { background-color: #adb5bd; color: white; position: relative; }
+
+        /* Estilos de los poemas */
+        .poema-box {
+            text-align: left;
+            background: #fff5f7;
+            padding: 15px;
+            border-left: 4px solid #ff4d6d;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .corazon-separador {
+            font-size: 25px;
+            color: #ff4d6d;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PÁGINA 1: LA PROPUESTA -->
+    <div class="container" id="pagina1">
+        <h1>Para Jostin:</h1>
+        <p>
+            Jostin, quiero expresarte mi amor. Soy Melanie y me gustas mucho. 
+            Sé que no nos conocemos desde hace mucho tiempo, pero quiero preguntarte...
+        </p>
+        
+        <div class="pregunta">¿QUIERES SER MI NOVIO?</div>
+
+        <div class="botones">
+            <button id="btnSi" onclick="mostrarPoemas()">SÍ</button>
+            <button id="btnNo" onmouseover="huir()">NO</button>
+        </div>
+    </div>
+
+    <!-- PÁGINA 2: LOS POEMAS -->
+    <div class="container" id="pagina2">
+        <h1>TE DEDICO ESTOS HERMOSOS POEMAS</h1>
+        <div class="corazon-separador">❤ ❤ ❤</div>
+
+        <div class="poema-box">
+            "Decir tu nombre es deletrear mi destino."
+        </div>
+
+        <div class="poema-box">
+            "En tus manos encuentro mi paz, en tu corazón, mi eternidad. Tu amor es mi luz, mi refugio, mi oración."
+        </div>
+
+        <div class="poema-box">
+            "No supe que me faltaba algo hasta que te vi, y ahora que te conozco, solo quiero caminar junto a ti."
+        </div>
+
+        <div class="poema-box">
+            "El tiempo es corto si estoy a tu lado, pero un segundo sin ti parece un siglo pasado. Eres mi presente y el futuro que he soñado."
+        </div>
+
+        <div class="poema-box">
+            "Tus ojos son el mapa que guía mis días, y tu sonrisa la música que calma mis melancolías."
+        </div>
+
+        <div class="poema-box">
+            "No prometo bajarte la luna, pero sí prometo quererte como no te ha querido ninguna."
+        </div>
+
+        <p style="color: #ff4d6d; font-weight: bold;">¡Te amo, Jostin! - Melanie</p>
+    </div>
+
+    <script>
+        function mostrarPoemas() {
+            // Animación de salida y entrada
+            document.getElementById('pagina1').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('pagina1').style.display = 'none';
+                document.getElementById('pagina2').style.display = 'block';
+                window.scrollTo(0, 0);
+            }, 500);
+        }
+
+        function huir() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+
+</body>
+</html>
+
